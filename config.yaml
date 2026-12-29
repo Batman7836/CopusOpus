@@ -1,0 +1,59 @@
+book_id: "default_book"
+workspace_dir: "workspace"
+output_dir: "output"
+
+extract:
+  en_superscript_size_ratio: 0.78
+  en_footnote_size_ratio: 0.85
+  en_verse_indent_delta: 14.0
+  en_header_margin_ratio: 0.08
+  en_footer_margin_ratio: 0.92
+  fa_toc_min_digit_lines_ratio: 0.35
+  fa_toc_max_pages: 20
+
+clean:
+  collapse_verse_to_prose: true
+  strip_inline_footnotes: true
+
+segment:
+  en_model: "sat-3l-sm"
+  fa_model: "sat-12l-sm"
+  batch_size: 32
+  threshold: 0.25
+  device: "cpu" # "cuda", "mps", or "cpu"
+  use_onnx: false
+
+align:
+  embedding_model: "sentence-transformers/LaBSE"
+  device: "cpu"
+  batch_size: 64
+  max_src_merge: 4
+  max_tgt_merge: 4
+  allow_2_2: true
+  deletion_penalty: -0.35
+  length_ratio_mean: 1.02
+  length_ratio_std: 0.28
+  length_penalty_weight: 0.15
+  long_chapter_threshold: 3000
+  anchor_window: 250
+
+qa:
+  min_similarity: 0.55
+  min_length_ratio: 0.55
+  max_length_ratio: 1.55
+  max_words: 120
+  flag_deletions: true
+
+refine:
+  enabled: false
+  provider: "openai" # "openai" or "gemini"
+  model: "gpt-4o-mini"
+  base_url: null
+  max_retries: 4
+  context_window: 1
+  min_char_coverage: 0.85
+
+export:
+  tsv_bom: false
+  tmx_source_lang: "en"
+  tmx_target_lang: "fa"
